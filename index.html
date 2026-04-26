@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Web Tools suite</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@400;600;700&family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@400;700&family=Merriweather:wght@400;700&family=Lora:wght@400;700&family=Pacifico&family=Righteous&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Mobile Menu Backdrop -->
+    <div class="mobile-backdrop" id="mobileBackdrop" onclick="toggleMobileMenu()"></div>
+
+    <div class="app-container">
+        <header>
+            <div class="header-content">
+                <h1>Frontend Toolkit Workbench</h1>
+                <p class="subtitle">Six focused tools for motion, UI systems, performance, QR workflows, and security checks</p>
+            </div>
+
+            <!-- Hamburger Menu Button (Mobile Only) -->
+            <button class="hamburger-btn" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+
+            <!-- Professional Navbar -->
+            <nav class="navbar" id="navbar">
+                <button class="nav-item active" onclick="switchTab('text-animation', this)">
+                    <i class="fas fa-wand-magic-sparkles"></i>
+                    <span>Motion Lab</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('frontend-lab', this)">
+                    <i class="fas fa-code"></i>
+                    <span>Frontend Lab</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('color-tools', this)">
+                    <i class="fas fa-palette"></i>
+                    <span>Color Tools</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('loading-speed', this)">
+                    <i class="fas fa-bolt"></i>
+                    <span>Performance</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('qr-code', this)">
+                    <i class="fas fa-qrcode"></i>
+                    <span>QR Code</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('password', this)">
+                    <i class="fas fa-lock"></i>
+                    <span>Password</span>
+                </button>
+            </nav>
+        </header>
+
+        <!-- Text Animation Generator -->
+        <div id="text-animation" class="tab-content active">
+            <div class="main-content">
+                <div class="panel">
+                    <h2>Motion Settings</h2>
+                    <div class="control-group">
+                        <label for="textInput">Text to Animate</label>
+                        <input type="text" id="textInput" value="Hello World!">
+                    </div>
+                    <div class="control-group">
+                        <label for="animation">Animation Type</label>
+                        <select id="animation" onchange="restartAnimation()">
+                            <option value="fadeIn">Fade In</option>
+                            <option value="fadeInUp">Fade In Up</option>
+                            <option value="fadeInDown">Fade In Down</option>
+                            <option value="slideInLeft">Slide In Left</option>
+                            <option value="slideInRight">Slide In Right</option>
+                            <option value="slideInUp">Slide In Up</option>
+                            <option value="slideInDown">Slide In Down</option>
+                            <option value="typewriter">Typewriter</option>
+                            <option value="glitch">Glitch</option>
+                            <option value="bounce">Bounce</option>
+                            <option value="bounceIn">Bounce In</option>
+                            <option value="pulse">Pulse</option>
+                            <option value="rotate">Rotate</option>
+                            <option value="rotateIn">Rotate In</option>
+                            <option value="flip">Flip</option>
+                            <option value="flipInX">Flip In X</option>
+                            <option value="shake">Shake</option>
+                            <option value="zoomIn">Zoom In</option>
+                            <option value="zoomInRotate">Zoom In Rotate</option>
+                            <option value="rubberBand">Rubber Band</option>
+                            <option value="swing">Swing</option>
+                            <option value="wobble">Wobble</option>
+                            <option value="jello">Jello</option>
+                            <option value="heartBeat">Heart Beat</option>
+                            <option value="glow">Glow</option>
+                            <option value="neon">Neon Glow</option>
+                            <option value="float">Float</option>
+                            <option value="blinker">Blinker</option>
+                            <option value="blinkerFast">Blinker Fast</option>
+                            <option value="blinkerSlow">Blinker Slow</option>
+                            <option value="blinkerRandom">Blinker Random</option>
+                        </select>
+                    </div>
+                    <div class="control-row">
+                        <div class="control-group">
+                            <label for="duration">Duration (seconds)</label>
+                            <input type="number" id="duration" min="0.1" max="10" step="0.1" value="1">
+                        </div>
+                        <div class="control-group">
+                            <label for="delay">Delay (seconds)</label>
+                            <input type="number" id="delay" min="0" max="5" step="0.1" value="0">
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label for="iterations">Iterations</label>
+                        <select id="iterations">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="5">5</option>
+                            <option value="infinite">Infinite</option>
+                        </select>
+                    </div>
+                    <div class="control-row">
+                        <div class="control-group">
+                            <label for="direction">Direction</label>
+                            <select id="direction">
+                                <option value="normal">Normal</option>
+                                <option value="alternate">Alternate</option>
+                                <option value="reverse">Reverse</option>
+                                <option value="alternate-reverse">Alternate Reverse</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="fillMode">Fill Mode</label>
+                            <select id="fillMode">
+                                <option value="both">Both</option>
+                                <option value="forwards">Forwards</option>
+                                <option value="backwards">Backwards</option>
+                                <option value="none">None</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="control-row">
+                        <div class="control-group">
+                            <label for="textColor">Text Color</label>
+                            <input type="color" id="textColor" value="#000000">
+                        </div>
+                        <div class="control-group">
+                            <label for="bgColor">Background Color</label>
+                            <input type="color" id="textBgColor" value="#f8f8f8">
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label for="fontSize">Font Size (px)</label>
+                        <input type="range" id="fontSize" min="20" max="120" value="48" step="4">
+                        <span class="range-value" id="fontSizeValue">48px</span>
+                    </div>
+                    <div class="control-row">
+                        <div class="control-group">
+                            <label for="fontWeight">Font Weight</label>
+                            <select id="fontWeight">
+                                <option value="400">400</option>
+                                <option value="500">500</option>
+                                <option value="600">600</option>
+                                <option value="700" selected>700</option>
+                                <option value="800">800</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="textTransform">Text Transform</label>
+                            <select id="textTransform">
+                                <option value="none">None</option>
+                                <option value="uppercase">Uppercase</option>
+                                <option value="lowercase">Lowercase</option>
+                                <option value="capitalize">Capitalize</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label for="fontFamily">Font Family</label>
+                        <select id="fontFamily" onchange="restartAnimation()">
+                            <option value="'Inter', -apple-system, sans-serif">Inter (Default)</option>
+                            <option value="'Poppins', sans-serif">Poppins</option>
+                            <option value="'Montserrat', sans-serif">Montserrat</option>
+                            <option value="'Roboto', sans-serif">Roboto</option>
+                            <option value="'Open Sans', sans-serif">Open Sans</option>
+                            <option value="'Playfair Display', serif">Playfair Display</option>
+                            <option value="'Merriweather', serif">Merriweather</option>
+                            <option value="'Lora', serif">Lora</option>
+                            <option value="'Courier New', monospace">Courier New</option>
+                            <option value="'SF Mono', 'Monaco', monospace">SF Mono</option>
+                            <option value="'Pacifico', cursive">Pacifico</option>
+                            <option value="'Righteous', cursive">Righteous</option>
+                        </select>
+                    </div>
+                    <div class="control-row">
+                        <div class="control-group">
+                            <label for="letterSpacing">Letter Spacing (px)</label>
+                            <input type="number" id="letterSpacing" min="-4" max="24" step="0.5" value="0">
+                        </div>
+                        <div class="control-group">
+                            <label for="transformOrigin">Transform Origin</label>
+                            <select id="transformOrigin">
+                                <option value="center center">Center</option>
+                                <option value="left center">Left</option>
+                                <option value="right center">Right</option>
+                                <option value="top center">Top</option>
+                                <option value="bottom center">Bottom</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label for="timingFunction">Easing Function</label>
+                        <select id="timingFunction" onchange="restartAnimation()">
+                            <option value="ease">Ease (Default)</option>
+                            <option value="linear">Linear</option>
+                            <option value="ease-in">Ease In</option>
+                            <option value="ease-out">Ease Out</option>
+                            <option value="ease-in-out">Ease In Out</option>
+                            <option value="cubic-bezier(0.68, -0.55, 0.265, 1.55)">Back In Out</option>
+                            <option value="cubic-bezier(0.175, 0.885, 0.32, 1.275)">Bounce</option>
+                            <option value="cubic-bezier(0.6, -0.28, 0.735, 0.045)">Elastic</option>
+                        </select>
+                    </div>
+                    <div class="control-row compact-control-row">
+                        <label class="toggle-card">
+                            <input type="checkbox" id="splitText">
+                            <span>Per-character stagger</span>
+                        </label>
+                        <div class="control-group">
+                            <label for="staggerDelay">Stagger (seconds)</label>
+                            <input type="number" id="staggerDelay" min="0" max="1" step="0.05" value="0.08">
+                        </div>
+                    </div>
+                    <button class="btn" onclick="restartAnimation()"><i class="fas fa-play"></i> Refresh Output</button>
+                </div>
+                <div class="panel">
+                    <div class="panel-heading-row">
+                        <h2>Preview & Output</h2>
+                        <span class="panel-badge">Vanilla + Tailwind</span>
+                    </div>
+                    <div class="preview-area">
+                        <div class="animated-text" id="animatedText">Hello World!</div>
+                    </div>
+                    <div class="code-toolbar">
+                        <div class="code-tab-list">
+                            <button class="code-tab active" onclick="setAnimationCodeView('css', this)">Vanilla CSS</button>
+                            <button class="code-tab" onclick="setAnimationCodeView('tailwind', this)">Tailwind CSS</button>
+                            <button class="code-tab" onclick="setAnimationCodeView('html', this)">HTML Snippet</button>
+                            <button class="code-tab" onclick="setAnimationCodeView('react', this)">React Snippet</button>
+                        </div>
+                        <p class="info-text" id="animationOutputMeta">Ready for direct CSS use.</p>
+                    </div>
+                    <div class="code-output" id="codeOutput"></div>
+                    <div class="control-actions compact-actions">
+                        <button class="btn" onclick="copyCode()"><i class="fas fa-copy"></i> Copy Current Output</button>
+                        <button class="btn btn-secondary" onclick="copyAllAnimationOutputs()"><i class="fas fa-layer-group"></i> Copy All Outputs</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="frontend-lab" class="tab-content">
+            <div class="main-content">
+                <div class="panel">
+                    <h2>Fluid Type Builder</h2>
+                    <div class="control-row">
+                        <div class="control-group">
+                            <label for="fluidMinSize">Min Size (px)</label>
+                            <input type="number" id="fluidMinSize" min="10" max="80" step="1" value="18">
+                        </div>
+                        <div class="control-group">
+                            <label for="fluidMaxSize">Max Size (px)</label>
+                            <input type="number" id="fluidMaxSize" min="12" max="120" step="1" value="42">
+                        </div>
+                    </div>
+                    <div class="control-row">
+                        <div class="control-group">
+                            <label for="fluidMinViewport">Min Viewport (px)</label>
+                            <input type="number" id="fluidMinViewport" min="320" max="1280" step="10" value="375">
+                        </div>
+                        <div class="control-group">
+                            <label for="fluidMaxViewport">Max Viewport (px)</label>
+                            <input type="number" id="fluidMaxViewport" min="768" max="2560" step="10" value="1440">
+                        </div>
+                    </div>
+                    <div class="control-row">
+                        <div class="control-group">
+                            <label for="fluidLineHeight">Line Height</label>
+                            <input type="number" id="fluidLineHeight" min="1" max="2" step="0.05" value="1.2">
+                        </div>
+                        <div class="control-group">
+                            <label for="fluidWeight">Font Weight</label>
+                            <input type="number" id="fluidWeight" min="300" max="900" step="100" value="700">
+                        </div>
+                    </div>
+
+                    <div class="section-divider"></div>
+
+                    <h2>Shadow Builder</h2>
+                    <div class="control-row">
+                        <div class="control-group">
+                            <label for="shadowX">Offset X</label>
+                            <input type="number" id="shadowX" min="-40" max="40" step="1" value="0">
+                        </div>
+                        <div class="control-group">
+                            <label for="shadowY">Offset Y</label>
+                            <input type="number" id="shadowY" min="-40" max="40" step="1" value="12">
+                        </div>
+                    </div>
+                    <div class="control-row">
+                        <div class="control-group">
+                            <label for="shadowBlur">Blur</label>
+                            <input type="number" id="shadowBlur" min="0" max="80" step="1" value="24">
+                        </div>
+                        <div class="control-group">
+                            <label for="shadowSpread">Spread</label>
+                            <input type="number" id="shadowSpread" min="-20" max="20" step="1" value="-8">
+                        </div>
+                    </div>
+                    <div class="control-row">
+                        <div class="control-group">
+                            <label for="shadowOpacity">Opacity</label>
+                            <input type="number" id="shadowOpacity" min="0" max="1" step="0.05" value="0.18">
+                        </div>
+                        <div class="control-group">
+                            <label for="shadowColor">Shadow Color</label>
+                            <input type="color" id="shadowColor" value="#000000">
+                        </div>
+                    </div>
+                    <label class="toggle-card">
+                        <input type="checkbox" id="shadowInset">
+                        <span>Use inset shadow</span>
+                    </label>
+                </div>
+                <div class="panel">
+                    <div class="panel-heading-row">
+                        <h2>Live Frontend Output</h2>
+                        <span class="panel-badge">CSS + Tailwind</span>
+                    </div>
+                    <div class="frontend-preview-stack">
+                        <div class="fluid-preview-card" id="fluidPreviewCard">
+                            <div class="fluid-preview-label">Responsive headline</div>
+                            <h3 id="fluidPreviewHeading">Toolkit-ready fluid typography</h3>
+                            <p id="fluidPreviewBody">This preview updates in real time so we can tune production-safe values before copying them into a component.</p>
+                        </div>
+                        <div class="shadow-preview-card" id="shadowPreviewCard">
+                            <div class="shadow-preview-label">Shadow sample</div>
+                            <div class="shadow-preview-surface">Card surface</div>
+                        </div>
+                    </div>
+                    <div class="code-toolbar">
+                        <div class="code-tab-list">
+                            <button class="code-tab active" onclick="setFrontendCodeView('css', this)">CSS</button>
+                            <button class="code-tab" onclick="setFrontendCodeView('tailwind', this)">Tailwind</button>
+                            <button class="code-tab" onclick="setFrontendCodeView('tokens', this)">Design Tokens</button>
+                        </div>
+                        <p class="info-text" id="frontendOutputMeta">Fluid type and shadow styles in plain CSS.</p>
+                    </div>
+                    <div class="code-output" id="frontendCodeOutput"></div>
+                    <div class="control-actions compact-actions">
+                        <button class="btn" onclick="copyFrontendCode()"><i class="fas fa-copy"></i> Copy Current Output</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="color-tools" class="tab-content">
+            <div class="main-content">
+                <div class="panel">
+                    <h2>Contrast Checker</h2>
+                    <div class="control-group">
+                        <label for="contrastSampleText">Sample Text</label>
+                        <input type="text" id="contrastSampleText" value="Accessible interface text">
+                    </div>
+                    <div class="control-row">
+                        <div class="control-group">
+                            <label for="contrastForeground">Foreground</label>
+                            <div class="color-picker-group">
+                                <input type="color" id="contrastForeground" value="#111111">
+                                <input type="text" id="contrastForegroundText" value="#111111">
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label for="contrastBackground">Background</label>
+                            <div class="color-picker-group">
+                                <input type="color" id="contrastBackground" value="#ffffff">
+                                <input type="text" id="contrastBackgroundText" value="#ffffff">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label for="contrastAccent">Accent Color</label>
+                        <div class="color-picker-group">
+                            <input type="color" id="contrastAccent" value="#0f766e">
+                            <input type="text" id="contrastAccentText" value="#0f766e">
+                        </div>
+                    </div>
+                    <div class="control-actions compact-actions">
+                        <button class="btn" onclick="syncColorTools()"><i class="fas fa-arrows-rotate"></i> Refresh Analysis</button>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-heading-row">
+                        <h2>Accessibility Readout</h2>
+                        <span class="panel-badge" id="contrastStatusBadge">AA Large Pass</span>
+                    </div>
+                    <div class="contrast-preview" id="contrastPreview">
+                        <h3 id="contrastPreviewHeading">Accessible interface text</h3>
+                        <p id="contrastPreviewBody">Use this surface to validate how body copy, labels, and accent actions behave together.</p>
+                        <button class="btn accent-demo-btn" type="button">Accent Action</button>
+                    </div>
+                    <div class="result-kpis">
+                        <div class="result-kpi">
+                            <div class="result-kpi-label">Contrast Ratio</div>
+                            <div class="result-kpi-value" id="contrastRatioValue">0.00</div>
+                        </div>
+                        <div class="result-kpi">
+                            <div class="result-kpi-label">Normal Text</div>
+                            <div class="result-kpi-value" id="contrastNormalStatus">Fail</div>
+                        </div>
+                        <div class="result-kpi">
+                            <div class="result-kpi-label">Large Text</div>
+                            <div class="result-kpi-value" id="contrastLargeStatus">Fail</div>
+                        </div>
+                    </div>
+                    <div class="code-toolbar">
+                        <div class="code-tab-list">
+                            <button class="code-tab active" onclick="setColorCodeView('tokens', this)">CSS Tokens</button>
+                            <button class="code-tab" onclick="setColorCodeView('formats', this)">Formats</button>
+                            <button class="code-tab" onclick="setColorCodeView('tailwind', this)">Tailwind Tokens</button>
+                        </div>
+                        <p class="info-text" id="colorOutputMeta">CSS variable tokens for your palette.</p>
+                    </div>
+                    <div class="code-output" id="colorCodeOutput"></div>
+                    <div class="control-actions compact-actions">
+                        <button class="btn" onclick="copyColorCode()"><i class="fas fa-copy"></i> Copy Current Output</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Speed Estimator -->
+        <div id="loading-speed" class="tab-content">
+            <div class="load-estimator-note">
+                <i class="fas fa-check-circle"></i>
+                <strong>Real Performance Testing:</strong> This tool uses Google PageSpeed Insights API to provide
+                actual Lighthouse performance data. Tests take 30-60 seconds to complete. The website must be publicly
+                accessible.
+            </div>
+
+            <div class="panel">
+                <h2>Test Configuration</h2>
+                <div class="speed-controls">
+                    <div class="control-group">
+                        <label for="siteUrl"><i class="fas fa-globe"></i> Website URL</label>
+                        <input type="text" id="siteUrl" placeholder="https://example.com or google.com" value="">
+                        <small style="color: #6b7280; margin-top: 4px; display: block;">Enter any publicly accessible
+                            website URL</small>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="runCount"><i class="fas fa-repeat"></i> Number of Test Runs</label>
+                        <input type="number" id="runCount" min="1" max="5" value="1">
+                        <small style="color: #6b7280; margin-top: 4px; display: block;">Multiple runs provide averaged
+                            results (recommended: 1-3)</small>
+                    </div>
+                    <div class="control-group">
+                        <label for="pagespeedApiKey"><i class="fas fa-key"></i> PageSpeed API Key (optional)</label>
+                        <input type="password" id="pagespeedApiKey" placeholder="Stored locally in this browser only">
+                        <small style="color: #6b7280; margin-top: 4px; display: block;">Leave blank to use unauthenticated requests. Add your own key for more reliable quota.</small>
+                    </div>
+
+                    <div class="control-actions">
+                        <button class="btn" id="runTestBtn" onclick="runLoadTest()">Run Test</button>
+                        <button class="btn btn-secondary" id="cancelBtn" onclick="cancelLoadTest()"
+                            style="display: none;">Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel" id="resultsPanel" style="display: none;">
+                <h2><i class="fas fa-trophy"></i> Lighthouse Scores</h2>
+                <div class="lighthouse-categories-grid">
+                    <div class="category-card">
+                        <div class="category-icon" style="background: #0cce6b;"><i class="fas fa-bolt"></i></div>
+                        <div class="category-score" id="scorePerformance">-</div>
+                        <div class="category-label">Performance</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon" style="background: #ffa400;"><i class="fas fa-lightbulb"></i></div>
+                        <div class="category-score" id="scoreBestPractices">-</div>
+                        <div class="category-label">Best Practices</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon" style="background: #0cce6b;"><i class="fas fa-universal-access"></i>
+                        </div>
+                        <div class="category-score" id="scoreAccessibility">-</div>
+                        <div class="category-label">Accessibility</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon" style="background: #0cce6b;"><i class="fas fa-search"></i></div>
+                        <div class="category-score" id="scoreSEO">-</div>
+                        <div class="category-label">SEO</div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 30px;">Overall Performance</h3>
+                <div class="lighthouse-score-banner">
+                    <div class="score-circle-large">
+                        <div class="score-value-large" id="lighthouseScore">-</div>
+                        <div class="score-label-small">/ 100</div>
+                    </div>
+                    <div class="score-details-large">
+                        <div class="score-grade" id="performanceGrade">Not Tested</div>
+                        <div class="score-description" id="gradeDescription">Run a test to see performance metrics</div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 30px;">Core Web Vitals</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value" id="metricFCP">-</div>
+                        <div class="metric-label">First Contentful Paint (s)</div>
+                        <div class="metric-badge" id="badgeFCP"></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="metricLCP">-</div>
+                        <div class="metric-label">Largest Contentful Paint (s)</div>
+                        <div class="metric-badge" id="badgeLCP"></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="metricTBT">-</div>
+                        <div class="metric-label">Total Blocking Time (ms)</div>
+                        <div class="metric-badge" id="badgeTBT"></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="metricCLS">-</div>
+                        <div class="metric-label">Cumulative Layout Shift</div>
+                        <div class="metric-badge" id="badgeCLS"></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="metricSI">-</div>
+                        <div class="metric-label">Speed Index (s)</div>
+                        <div class="metric-badge" id="badgeSI"></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="metricTTI">-</div>
+                        <div class="metric-label">Time to Interactive (s)</div>
+                        <div class="metric-badge" id="badgeTTI"></div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 30px;">Loading Performance</h3>
+                <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                    <div class="metric-card-small">
+                        <div class="metric-icon-small"><i class="fas fa-server"></i></div>
+                        <div class="metric-value-small" id="metricTTFB">-</div>
+                        <div class="metric-label-small">Server Response Time</div>
+                    </div>
+                    <div class="metric-card-small">
+                        <div class="metric-icon-small"><i class="fas fa-clock"></i></div>
+                        <div class="metric-value-small" id="metricFMP">-</div>
+                        <div class="metric-label-small">First Meaningful Paint</div>
+                    </div>
+                    <div class="metric-card-small">
+                        <div class="metric-icon-small"><i class="fas fa-download"></i></div>
+                        <div class="metric-value-small" id="metricMaxPotentialFID">-</div>
+                        <div class="metric-label-small">Max Potential FID</div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 30px;">Resource Analysis</h3>
+                <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+                    <div class="metric-card-small">
+                        <div class="metric-icon-small"><i class="fas fa-folder"></i></div>
+                        <div class="metric-value-small" id="metricResources">-</div>
+                        <div class="metric-label-small">Total Requests</div>
+                    </div>
+                    <div class="metric-card-small">
+                        <div class="metric-icon-small"><i class="fas fa-weight-hanging"></i></div>
+                        <div class="metric-value-small" id="metricWeight">-</div>
+                        <div class="metric-label-small">Total Transfer Size</div>
+                    </div>
+                    <div class="metric-card-small">
+                        <div class="metric-icon-small"><i class="fas fa-code"></i></div>
+                        <div class="metric-value-small" id="metricDOMSize">-</div>
+                        <div class="metric-label-small">DOM Elements</div>
+                    </div>
+                    <div class="metric-card-small">
+                        <div class="metric-icon-small"><i class="fas fa-layer-group"></i></div>
+                        <div class="metric-value-small" id="metricDOMDepth">-</div>
+                        <div class="metric-label-small">Max DOM Depth</div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 30px;">Network & Caching</h3>
+                <div class="metrics-info-grid">
+                    <div class="info-card">
+                        <div class="info-label"><i class="fas fa-compress"></i> Text Compression</div>
+                        <div class="info-value" id="infoTextCompression">-</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label"><i class="fas fa-save"></i> Cache Policy</div>
+                        <div class="info-value" id="infoCachePolicy">-</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label"><i class="fas fa-image"></i> Image Formats</div>
+                        <div class="info-value" id="infoImageFormats">-</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label"><i class="fas fa-shield-alt"></i> HTTPS Usage</div>
+                        <div class="info-value" id="infoHTTPS">-</div>
+                    </div>
+                </div>
+
+                <div id="multiRunStats" style="display: none; margin-top: 20px;">
+                    <h3>Multi-Run Statistics</h3>
+                    <div class="stats-table">
+                        <div class="stats-row">
+                            <span class="stats-label">Average Total Time:</span>
+                            <span class="stats-value" id="statsAvg">-</span>
+                        </div>
+                        <div class="stats-row">
+                            <span class="stats-label">Minimum Time:</span>
+                            <span class="stats-value" id="statsMin">-</span>
+                        </div>
+                        <div class="stats-row">
+                            <span class="stats-label">Maximum Time:</span>
+                            <span class="stats-value" id="statsMax">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="performanceScore" style="display: none; margin-top: 30px;">
+                    <h3>Performance Score</h3>
+                    <div class="performance-score-container">
+                        <div class="score-circle" id="scoreCircle">
+                            <div class="score-value" id="scoreValue">-</div>
+                            <div class="score-grade" id="scoreGrade">-</div>
+                        </div>
+                        <div class="score-details">
+                            <div class="score-breakdown">
+                                <div class="score-item">
+                                    <span class="score-label">Load Time:</span>
+                                    <span class="score-metric" id="scoreLoadTime">-</span>
+                                </div>
+                                <div class="score-item">
+                                    <span class="score-label">TTFB:</span>
+                                    <span class="score-metric" id="scoreTTFB">-</span>
+                                </div>
+                                <div class="score-item">
+                                    <span class="score-label">Page Weight:</span>
+                                    <span class="score-metric" id="scoreWeight">-</span>
+                                </div>
+                                <div class="score-item">
+                                    <span class="score-label">Resources:</span>
+                                    <span class="score-metric" id="scoreResources">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="recommendations" style="display: none; margin-top: 30px;">
+                    <h3>Performance Recommendations</h3>
+                    <div class="recommendations-list" id="recommendationsList">
+                        <!-- Recommendations will be inserted here -->
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button class="btn btn-secondary" onclick="copyResults()"><i class="fas fa-copy"></i> Copy
+                        Results</button>
+                    <button class="btn btn-secondary" onclick="exportReport()"><i class="fas fa-file-pdf"></i> Export
+                        Report</button>
+                    <button class="btn btn-secondary" onclick="explainTimeline()"><i class="fas fa-book-open"></i>
+                        Explain Timeline</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- QR Code Customizer -->
+        <div id="qr-code" class="tab-content">
+            <div class="main-content">
+                <div class="panel">
+                    <h2>Configuration</h2>
+                    <div class="control-group">
+                        <label for="urlInput">URL or Text</label>
+                        <input type="text" id="urlInput" placeholder="https://example.com">
+                    </div>
+                    <div class="control-group">
+                        <label for="fgColor">Foreground Color</label>
+                        <div class="color-picker-group">
+                            <input type="color" id="fgColor" value="#000000">
+                            <input type="text" id="fgColorText" value="#000000">
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label for="bgColor">Background Color</label>
+                        <div class="color-picker-group">
+                            <input type="color" id="bgColor" value="#ffffff">
+                            <input type="text" id="bgColorText" value="#ffffff">
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label>Color Presets</label>
+                        <div class="preset-colors">
+                            <div class="preset-btn" onclick="applyPreset('#000000', '#ffffff')">
+                                <div class="preset-preview"
+                                    style="background: #ffffff; box-shadow: inset 28px 0 0 #000000;"></div>
+                                Classic
+                            </div>
+                            <div class="preset-btn" onclick="applyPreset('#0066cc', '#e6f2ff')">
+                                <div class="preset-preview"
+                                    style="background: #e6f2ff; box-shadow: inset 28px 0 0 #0066cc;"></div>
+                                Blue
+                            </div>
+                            <div class="preset-btn" onclick="applyPreset('#cc0000', '#ffe6e6')">
+                                <div class="preset-preview"
+                                    style="background: #ffe6e6; box-shadow: inset 28px 0 0 #cc0000;"></div>
+                                Red
+                            </div>
+                            <div class="preset-btn" onclick="applyPreset('#7a2bff', '#f3e6ff')">
+                                <div class="preset-preview"
+                                    style="background: #f3e6ff; box-shadow: inset 28px 0 0 #7a2bff;"></div>
+                                Purple
+                            </div>
+                        </div>
+                    </div>
+                    <div class="control-row">
+                        <div class="control-group">
+                            <label for="qrSize">QR Code Size</label>
+                            <select id="qrSize">
+                                <option value="128">Small (128x128)</option>
+                                <option value="256" selected>Medium (256x256)</option>
+                                <option value="512">Large (512x512)</option>
+                                <option value="1024">Extra Large (1024x1024)</option>
+                                <option value="2048">Print Quality (2048x2048)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="errorCorrection">Error Correction</label>
+                            <select id="errorCorrection">
+                                <option value="L">Low (7%)</option>
+                                <option value="M" selected>Medium (15%)</option>
+                                <option value="Q">Quartile (25%)</option>
+                                <option value="H">High (30%)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label for="logoUpload">Add Logo (Optional)</label>
+                        <div class="file-upload-wrapper">
+                            <input type="file" id="logoUpload" accept="image/*" onchange="handleLogoUpload(event)"
+                                style="display: none;">
+                            <button class="btn btn-secondary" onclick="document.getElementById('logoUpload').click()">
+                                <i class="fas fa-upload"></i> Upload Logo
+                            </button>
+                            <span id="logoFileName" style="margin-left: 10px; font-size: 0.875rem; color: #6b7280;">No
+                                file chosen</span>
+                        </div>
+                        <div id="logoPreview" style="display: none; margin-top: 10px;">
+                            <img id="logoPreviewImg"
+                                style="max-width: 100px; max-height: 100px; border-radius: 4px; border: 1.5px solid #e5e7eb;">
+                            <button class="btn-remove-logo" onclick="removeLogo()" style="margin-left: 10px;">
+                                <i class="fas fa-times"></i> Remove
+                            </button>
+                        </div>
+                    </div>
+                    <button class="btn" onclick="generateQR()"><i class="fas fa-qrcode"></i> Generate QR Code</button>
+                </div>
+                <div class="panel">
+                    <h2>Preview</h2>
+                    <div class="qr-display" id="qrDisplay">
+                        <div class="empty-state">
+                            <i class="fas fa-qrcode empty-icon"></i>
+                            <div>Enter a URL and click Generate</div>
+                        </div>
+                    </div>
+                    <div class="download-options">
+                        <button class="btn btn-secondary" onclick="downloadQR('png')"><i class="fas fa-download"></i>
+                            Download PNG</button>
+                        <button class="btn btn-secondary" onclick="downloadQR('svg')"><i class="fas fa-download"></i>
+                            Download SVG</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Password Strength Checker -->
+        <div id="password" class="tab-content">
+            <div class="password-checker-container">
+                <div class="panel password-panel">
+                    <h2>Password Strength Checker & Generator</h2>
+
+                    <!-- Password Generator Section -->
+                    <div class="generator-section">
+                        <h3>Generate Password</h3>
+                        <div class="generator-options">
+                            <div class="control-row">
+                                <div class="control-group">
+                                    <label for="genLength">Length: <span id="genLengthValue">16</span></label>
+                                    <input type="range" id="genLength" min="8" max="64" value="16"
+                                        oninput="updateLengthValue()">
+                                </div>
+                            </div>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="genUppercase" checked>
+                                    <span>Uppercase (A-Z)</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="genLowercase" checked>
+                                    <span>Lowercase (a-z)</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="genNumbers" checked>
+                                    <span>Numbers (0-9)</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="genSymbols" checked>
+                                    <span>Symbols (!@#$)</span>
+                                </label>
+                            </div>
+                            <div class="generator-buttons">
+                                <button class="btn" onclick="generatePassword()"><i class="fas fa-key"></i> Generate
+                                    Password</button>
+                                <button class="btn btn-secondary" onclick="generatePassphrase()"><i
+                                        class="fas fa-comment-dots"></i> Generate Passphrase</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="control-group">
+                        <label for="passwordInput">Enter or Generate Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="passwordInput" class="password-input"
+                                placeholder="Create a strong password...">
+                            <button class="copy-password" onclick="copyPassword()" aria-label="Copy password">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                            <button class="toggle-password" onclick="togglePassword()"
+                                aria-label="Toggle password visibility">
+                                <i class="fas fa-eye-slash" id="toggleIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="strength-meter">
+                        <div class="strength-label">
+                            <span>Password Strength</span>
+                            <span class="strength-status" id="strengthStatus">Not Set</span>
+                        </div>
+                        <div class="strength-bars">
+                            <div class="strength-bar" id="bar1"></div>
+                            <div class="strength-bar" id="bar2"></div>
+                            <div class="strength-bar" id="bar3"></div>
+                            <div class="strength-bar" id="bar4"></div>
+                            <div class="strength-bar" id="bar5"></div>
+                        </div>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="lengthValue">0</div>
+                            <div class="stat-label">Characters</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="typesValue">0</div>
+                            <div class="stat-label">Character Types</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="scoreValue">0</div>
+                            <div class="stat-label">Strength Score</div>
+                        </div>
+                    </div>
+
+                    <div class="requirements">
+                        <h3>Security Requirements</h3>
+                        <div class="requirement-item" id="reqLength">
+                            <div class="requirement-icon">✓</div>
+                            <div class="requirement-text">At least 8 characters long</div>
+                        </div>
+                        <div class="requirement-item" id="reqLowercase">
+                            <div class="requirement-icon">✓</div>
+                            <div class="requirement-text">Contains lowercase letters (a-z)</div>
+                        </div>
+                        <div class="requirement-item" id="reqUppercase">
+                            <div class="requirement-icon">✓</div>
+                            <div class="requirement-text">Contains uppercase letters (A-Z)</div>
+                        </div>
+                        <div class="requirement-item" id="reqNumber">
+                            <div class="requirement-icon">✓</div>
+                            <div class="requirement-text">Contains numbers (0-9)</div>
+                        </div>
+                        <div class="requirement-item" id="reqSpecial">
+                            <div class="requirement-icon">✓</div>
+                            <div class="requirement-text">Contains special characters (!@#$%^&*)</div>
+                        </div>
+                    </div>
+
+                    <div class="password-tips">
+                        <strong>💡 Security Tip:</strong> Use a unique password for each account. Consider using a
+                        password manager to generate and store strong, unique passwords securely.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Timeline Modal -->
+    <div class="modal-overlay" id="timelineModal" onclick="closeModal(event)">
+        <div class="modal-window" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title"><i class="fas fa-chart-line"></i>Page Load Timeline</h2>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="timelineContent">
+                <!-- Timeline steps will be inserted here by JavaScript -->
+            </div>
+            <div class="modal-footer">
+                <div class="total-time">Total Load Time: <span id="modalTotalTime">-</span></div>
+                <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
